@@ -3,3 +3,4 @@ Allow: /
 Disallow: /perfil.html
 
 Sitemap: https://www.searchyourparty.com/sitemap.xml
+# actualizado
