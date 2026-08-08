@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SearchYourParty — Encuentra tu próxima fiesta en Catalunya</title>
+<meta name="description" content="Buscador de discotecas y fiestas en Barcelona y toda Catalunya. Filtra por ciudad, fecha y estilo de música. No vendemos entradas: te llevamos directo a la web oficial del local.">
+<link rel="canonical" href="https://www.searchyourparty.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SearchYourParty">
+<meta property="og:title" content="SearchYourParty — Encuentra tu próxima fiesta en Catalunya">
+<meta property="og:description" content="Buscador de discotecas y fiestas en Barcelona y toda Catalunya. Filtra por ciudad, fecha y estilo de música. No vendemos entradas: te llevamos directo a la web oficial del local.">
+<meta property="og:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<meta property="og:url" content="https://www.searchyourparty.com/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SearchYourParty — Encuentra tu próxima fiesta en Catalunya">
+<meta name="twitter:description" content="Buscador de discotecas y fiestas en Barcelona y toda Catalunya. Filtra por ciudad, fecha y estilo de música. No vendemos entradas: te llevamos directo a la web oficial del local.">
+<meta name="twitter:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo_64.png">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SearchYourParty",
+  "url": "https://www.searchyourparty.com/",
+  "description": "Buscador informativo de discotecas y fiestas en Catalunya.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.searchyourparty.com/index.html?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SearchYourParty",
+  "url": "https://www.searchyourparty.com/",
+  "logo": "https://www.searchyourparty.com/assets/logo_128.png"
+}
+</script>
+</head>
+<body>
+
+<div class="rave-lights"><span></span><span></span><span></span></div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+      <a class="logo" href="index.html">
+        <span class="mark"><img src="assets/logo_128.png" alt="SearchYourParty"></span>
+        SearchYour<span class="your">Party</span>
+      </a>
+      <div class="searchbar">
+        <button type="button" id="navSearchBtn" aria-label="Buscar" style="background:none;border:none;padding:0;display:flex;cursor:pointer;color:inherit;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        </button>
+        <input id="searchInput" type="text" placeholder="Buscar fiesta, discoteca o ciudad...">
+      </div>
+      <a href="#" class="avatar" id="navAvatar" aria-label="Tu perfil"></a>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <span style="font-family:var(--font-display);font-weight:600;font-size:15px;">Menú</span>
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a href="index.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Inicio
+    </a>
+    <a href="clubs.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg>
+      Todos los clubs
+    </a>
+    <a href="sobre-nosotros.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg>
+      Quiénes somos
+    </a>
+    <div class="mobile-menu-footer">SearchYourParty — Catalunya</div>
+  </nav>
+
+
+  <main class="wrap-full">
+
+    <!-- HERO con foto de fondo fusionada -->
+    <section class="hero-photo">
+      <img src="assets/photos/crowd-blue-lasers.jpg" alt="Ambiente de discoteca">
+      <div class="hero-photo-fade"></div>
+      <div class="wrap hero-photo-content">
+        <h1>Encuentra tu próxima <span class="accent">fiesta</span>.</h1>
+        <p class="lead">Buscador informativo de fiestas y discotecas en Catalunya. Filtra por ciudad, fecha y estilo de música — nosotros no vendemos entradas, te llevamos directo a la web oficial del local.</p>
+      </div>
+    </section>
+
+  <div class="wrap">
+    <!-- ABOUT STRIP -->
+    <div class="trust-strip">
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg></span>
+        <div><h5>Solo buscador</h5><p>No vendemos entradas ni nos quedamos comisión</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4" stroke-linecap="round"/></svg></span>
+        <div><h5>Filtrado a tu gusto</h5><p>Por zona, fecha y estilo de música</p></div>
+      </div>
+      <div class="trust-item">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/></svg></span>
+        <div><h5>Enlaces oficiales</h5><p>Comprar siempre en la web del local</p></div>
+      </div>
+    </div>
+
+    <!-- BUSCADOR -->
+    <section class="section search-section" id="buscador">
+      <div class="section-head">
+        <h2>¿Qué te apetece esta noche?</h2>
+      </div>
+      <div class="filters filters-big">
+        <label class="select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <select id="zoneSelect">
+            <option value="all">Todas las ciudades</option>
+          </select>
+        </label>
+
+        <div class="select date-picker-wrap">
+          <button type="button" class="date-picker-trigger" id="dateTrigger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>
+            <span id="dateTriggerLabel">Cualquier fecha</span>
+          </button>
+          <div class="date-popover" id="datePopover">
+            <div class="date-quick">
+              <button type="button" class="date-quick-btn active" data-quick="all">Cualquier fecha</button>
+              <button type="button" class="date-quick-btn" data-quick="today">Hoy</button>
+              <button type="button" class="date-quick-btn" data-quick="weekend">Este finde</button>
+              <button type="button" class="date-quick-btn" data-quick="week">Esta semana</button>
+            </div>
+            <div class="date-calendar" id="dateCalendar"></div>
+          </div>
+        </div>
+
+        <label class="select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <select id="genreSelect">
+            <option value="all">Todos los géneros</option>
+            <option value="Techno">Techno</option>
+            <option value="House">House</option>
+            <option value="Comercial">Comercial</option>
+            <option value="Reggaetón">Reggaetón</option>
+            <option value="Indie">Indie</option>
+          </select>
+        </label>
+        <label class="select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <select id="ageSelect">
+            <option value="all">Cualquier edad</option>
+            <option value="18">+18</option>
+            <option value="21">+21</option>
+            <option value="25">+25</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" id="searchBtn">Buscar fiestas</button>
+      </div>
+    </section>
+
+    <!-- EVENTOS ESPECIALES / RESULTADOS -->
+    <section class="section" id="agenda">
+      <div class="section-head">
+        <h2 id="resultsHead">Eventos especiales</h2>
+        <a class="see-all" href="#agenda">Ver todos</a>
+      </div>
+      <p class="section-sub">Fiestas temáticas, señaladas y eventos fuera de lo habitual — white parties, especiales de verano, aniversarios...</p>
+      <div class="grid" id="featuredParties"></div>
+      <p id="emptyState" style="display:none; color: var(--text-muted); font-size: 14px; margin-top: 18px;">
+        No hay eventos que coincidan con tu búsqueda. Prueba a cambiar los filtros.
+      </p>
+    </section>
+
+    <!-- LO MÁS POPULAR -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Lo más popular</h2>
+        <a class="see-all" href="#">Ver todas</a>
+      </div>
+      <div class="venue-strip" id="popularStrip"></div>
+    </section>
+
+    <!-- VER TODOS LOS CLUBS -->
+    <a class="clubs-cta" href="clubs.html">
+      <div>
+        <span class="clubs-cta-eyebrow">¿No encuentras tu discoteca?</span>
+        <h2>Ver todos los clubs</h2>
+        <p id="clubsCtaCount">Explora nuestra base completa, ciudad a ciudad.</p>
+      </div>
+      <span class="clubs-cta-arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <!-- SORPRÉNDEME -->
+    <section class="section surprise-section">
+      <div class="surprise-card">
+        <div class="surprise-copy">
+          <span class="surprise-eyebrow">¿No sabes por dónde tirar?</span>
+          <h2>Dinos tu zona y te sorprendemos</h2>
+          <p>Elige por dónde andas esta noche y te proponemos una fiesta al azar de esa zona.</p>
+          <div class="surprise-controls">
+            <label class="select">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <select id="surpriseZone">
+                <option value="all">Cualquier ciudad</option>
+              </select>
+            </label>
+            <button class="btn btn-primary" id="surpriseBtn">
+              Sorpréndeme
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 3.5l1.5 3 3-1.5-1.5 3 3 1.5-3 1.5 1.5 3-3-1.5-1.5 3-1.5-3-3 1.5 1.5-3-3-1.5 3-1.5-1.5-3 3 1.5z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="surprise-result" id="surpriseResult">
+          <p class="surprise-placeholder">Tu propuesta de esta noche aparecerá aquí ✨</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </main>
+
+  <footer class="wrap">
+    <div class="legal-links" style="display:flex; gap:16px; justify-content:center; margin-bottom:10px; font-size:12.5px;">
+      <a href="aviso-legal.html" style="color:var(--text-secondary)">Aviso legal</a>
+      <a href="privacidad.html" style="color:var(--text-secondary)">Privacidad</a>
+      <a href="cookies.html" style="color:var(--text-secondary)">Cookies</a>
+    </div>
+    <p><strong>SearchYourParty</strong> es un buscador informativo. No vendemos entradas: cada ficha enlaza a la web oficial del local para comprar.</p>
+  </footer>
+
+</div>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="assets/menu.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/cookie-consent.js"></script>
+<script src="assets/auth-modal.js"></script>
+<script>
+  const zones = [...new Set(VENUES.map(v => v.city))].sort();
+  document.querySelector("#zoneSelect").innerHTML += zones.map(z => `<option value="${z}">${z}</option>`).join("");
+  document.querySelector("#surpriseZone").innerHTML += zones.map(z => `<option value="${z}">${z}</option>`).join("");
+
+  const popular = [...VENUES].sort((a, b) => (b.rating * Math.log(b.reviews + 1)) - (a.rating * Math.log(a.reviews + 1)));
+  renderVenueStrip("#popularStrip", popular.slice(0, 6));
+  initTileFavorites("#popularStrip");
+
+  document.querySelector("#clubsCtaCount").textContent =
+    `${VENUES.length} discotecas en ${zones.length} ciudades — explora nuestra base completa.`;
+
+  initDatePicker();
+  initSurprise();
+  initNavSearch();
+</script>
+</body>
+</html>

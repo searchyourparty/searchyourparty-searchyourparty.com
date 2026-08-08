@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu perfil — SearchYourParty</title>
+<meta name="description" content="Gestiona tus discotecas favoritas y tu cuenta en SearchYourParty.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SearchYourParty">
+<meta property="og:title" content="Tu perfil — SearchYourParty">
+<meta property="og:description" content="Gestiona tus discotecas favoritas y tu cuenta en SearchYourParty.">
+<meta property="og:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<meta property="og:url" content="https://www.searchyourparty.com">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tu perfil — SearchYourParty">
+<meta name="twitter:description" content="Gestiona tus discotecas favoritas y tu cuenta en SearchYourParty.">
+<meta name="twitter:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo_64.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="rave-lights"><span></span><span></span><span></span></div>
+<div class="page">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+      <a class="logo" href="index.html">
+        <span class="mark"><img src="assets/logo_128.png" alt="SearchYourParty"></span>
+        SearchYour<span class="your">Party</span>
+      </a>
+      <div class="searchbar">
+        <button type="button" id="navSearchBtn" aria-label="Buscar" style="background:none;border:none;padding:0;display:flex;cursor:pointer;color:inherit;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        </button>
+        <input id="searchInput" type="text" placeholder="Buscar fiesta, discoteca o ciudad...">
+      </div>
+      <a href="#" class="avatar" id="navAvatar" aria-label="Tu perfil"></a>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <span style="font-family:var(--font-display);font-weight:600;font-size:15px;">Menú</span>
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Inicio
+    </a>
+    <a href="clubs.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg>
+      Todos los clubs
+    </a>
+    <a href="sobre-nosotros.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg>
+      Quiénes somos
+    </a>
+    <div class="mobile-menu-footer">SearchYourParty — Catalunya</div>
+  </nav>
+
+
+  <main class="wrap" id="profileContent"></main>
+
+  <footer class="wrap">
+    <div class="legal-links" style="display:flex; gap:16px; justify-content:center; margin-bottom:10px; font-size:12.5px;">
+      <a href="aviso-legal.html" style="color:var(--text-secondary)">Aviso legal</a>
+      <a href="privacidad.html" style="color:var(--text-secondary)">Privacidad</a>
+      <a href="cookies.html" style="color:var(--text-secondary)">Cookies</a>
+    </div>
+    <p><strong>SearchYourParty</strong> es un buscador informativo. No vendemos entradas: cada ficha enlaza a la web oficial del local para comprar.</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="assets/menu.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/auth-modal.js"></script>
+<script src="assets/cookie-consent.js"></script>
+<script>
+  async function renderProfile() {
+    const user = await getCurrentUser();
+    const el = document.querySelector("#profileContent");
+
+    if (!user) {
+      el.innerHTML = `
+        <div class="profile-logged-out">
+          <h2>Aún no has iniciado sesión</h2>
+          <p>Inicia sesión o regístrate para ver tu perfil y tus discotecas favoritas.</p>
+          <button class="btn btn-primary" id="openAuthBtn">Iniciar sesión / Regístrate</button>
+        </div>
+      `;
+      el.querySelector("#openAuthBtn").addEventListener("click", () => openAuthModal("login"));
+      return;
+    }
+
+    const initials = ((user.nombre?.[0] || "") + (user.apellidos?.[0] || "")).toUpperCase() || "U";
+    const favIds = await getFavoritesForCurrentUser();
+    const favVenues = VENUES.filter(v => favIds.includes(v.id));
+
+    el.innerHTML = `
+      <div class="profile-header">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatarImg">
+            ${user.avatar_url ? `<img src="${user.avatar_url}" alt="${user.nombre || ''}">` : initials}
+          </div>
+          <label class="profile-avatar-edit" title="Cambiar foto">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            <input type="file" accept="image/*" id="avatarInput">
+          </label>
+        </div>
+        <div>
+          <h1 class="profile-name">${user.nombre || ""} ${user.apellidos || ""}</h1>
+          <p class="profile-email">${user.email}</p>
+        </div>
+        <button class="btn" id="logoutBtn" style="margin-left:auto;">Cerrar sesión</button>
+      </div>
+
+      <div class="profile-info-grid">
+        <div class="profile-info-item"><span>Nombre</span><strong>${user.nombre || "—"}</strong></div>
+        <div class="profile-info-item"><span>Apellidos</span><strong>${user.apellidos || "—"}</strong></div>
+        <div class="profile-info-item"><span>Fecha de nacimiento</span><strong>${user.birthdate || "—"}</strong></div>
+        <div class="profile-info-item"><span>Email</span><strong>${user.email}</strong></div>
+      </div>
+
+      <div class="section-head" style="margin-top:36px;">
+        <h2>Tus discotecas favoritas</h2>
+      </div>
+      <div class="venue-strip" id="profileFavorites"></div>
+      <p id="profileEmptyFavorites" style="display:none; color: var(--text-muted); font-size: 14px; margin-top: 18px;">
+        Aún no has guardado ninguna discoteca. Entra en cualquier ficha y pulsa "Añadir a favoritos".
+      </p>
+    `;
+
+    if (favVenues.length === 0) {
+      document.querySelector("#profileEmptyFavorites").style.display = "block";
+    } else {
+      document.querySelector("#profileFavorites").innerHTML = favVenues.map(venueTileHTML).join("");
+      initTileFavorites("#profileFavorites");
+      syncTileFavorites("#profileFavorites");
+    }
+
+    document.querySelector("#logoutBtn").addEventListener("click", async () => {
+      await logoutSession();
+      await refreshNavAvatar();
+      renderProfile();
+    });
+
+    document.querySelector("#avatarInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 800 * 1024) {
+        alert("La imagen es muy grande. Usa una foto de menos de 800KB (esto es una limitación temporal; más adelante lo pasaremos a Supabase Storage para fotos más grandes).");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        await updateCurrentUser({ avatar_url: reader.result });
+        await refreshNavAvatar();
+        renderProfile();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  renderProfile();
+  window.addEventListener("syp:authchange", renderProfile);
+  initNavSearch();
+</script>
+</body>
+</html>

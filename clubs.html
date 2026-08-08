@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todos los clubs — SearchYourParty</title>
+<meta name="description" content="Explora todas las discotecas de nuestra base de datos, agrupadas por ciudad: Barcelona, Sant Cugat, Sabadell, Lloret de Mar, Salou y más.">
+<link rel="canonical" href="https://www.searchyourparty.com/clubs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SearchYourParty">
+<meta property="og:title" content="Todos los clubs — SearchYourParty">
+<meta property="og:description" content="Explora todas las discotecas de nuestra base de datos, agrupadas por ciudad: Barcelona, Sant Cugat, Sabadell, Lloret de Mar, Salou y más.">
+<meta property="og:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<meta property="og:url" content="https://www.searchyourparty.com/clubs.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Todos los clubs — SearchYourParty">
+<meta name="twitter:description" content="Explora todas las discotecas de nuestra base de datos, agrupadas por ciudad: Barcelona, Sant Cugat, Sabadell, Lloret de Mar, Salou y más.">
+<meta name="twitter:image" content="https://www.searchyourparty.com/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/logo_64.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="rave-lights"><span></span><span></span><span></span></div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+      </button>
+      <a class="logo" href="index.html">
+        <span class="mark"><img src="assets/logo_128.png" alt="SearchYourParty"></span>
+        SearchYour<span class="your">Party</span>
+      </a>
+      <div class="searchbar">
+        <button type="button" id="navSearchBtn" aria-label="Buscar" style="background:none;border:none;padding:0;display:flex;cursor:pointer;color:inherit;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        </button>
+        <input id="searchInput" type="text" placeholder="Buscar fiesta, discoteca o ciudad...">
+      </div>
+      <a href="#" class="avatar" id="navAvatar" aria-label="Tu perfil"></a>
+    </div>
+  </header>
+
+  <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-header">
+      <span style="font-family:var(--font-display);font-weight:600;font-size:15px;">Menú</span>
+      <button type="button" class="mobile-menu-close" id="mobileMenuClose" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 01-2 2H5a2 2 0 01-2-2v-9z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Inicio
+    </a>
+    <a href="clubs.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8" stroke-linecap="round"/></svg>
+      Todos los clubs
+    </a>
+    <a href="sobre-nosotros.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke-linecap="round"/></svg>
+      Quiénes somos
+    </a>
+    <div class="mobile-menu-footer">SearchYourParty — Catalunya</div>
+  </nav>
+
+  <main class="wrap">
+    <div class="crumbs">
+      <a href="index.html">Inicio</a>
+      <span class="sep">›</span>
+      <span class="current">Todos los clubs</span>
+    </div>
+
+    <div class="clubs-page-head">
+      <h1>Todos los clubs</h1>
+      <p>Nuestra base completa, ciudad a ciudad. Entra en cada ciudad para ver sus discotecas.</p>
+    </div>
+
+    <div class="clubs-search-row">
+      <label class="select" style="flex:1; max-width:320px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+        <input id="clubsSearchInput" type="text" placeholder="Buscar club o ciudad..." style="background:none;border:none;color:var(--text-primary);font-family:inherit;font-size:14px;width:100%;outline:none;">
+      </label>
+    </div>
+
+    <div id="clubsContent" style="margin-top: 24px;"></div>
+  </main>
+
+  <footer class="wrap">
+    <div class="legal-links" style="display:flex; gap:16px; justify-content:center; margin-bottom:10px; font-size:12.5px;">
+      <a href="aviso-legal.html" style="color:var(--text-secondary)">Aviso legal</a>
+      <a href="privacidad.html" style="color:var(--text-secondary)">Privacidad</a>
+      <a href="cookies.html" style="color:var(--text-secondary)">Cookies</a>
+    </div>
+    <p><strong>SearchYourParty</strong> es un buscador informativo. No vendemos entradas: cada ficha enlaza a la web oficial del local para comprar.</p>
+  </footer>
+</div>
+
+<script src="assets/menu.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/app.js"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="assets/auth-modal.js"></script>
+<script src="assets/cookie-consent.js"></script>
+<script>
+  const clubsContent = document.querySelector("#clubsContent");
+  const clubsSearchInput = document.querySelector("#clubsSearchInput");
+  const params = new URLSearchParams(location.search);
+  let currentCity = params.get("city") || null;
+
+  function renderClubsPage() {
+    const q = clubsSearchInput.value.trim().toLowerCase();
+
+    if (!currentCity) {
+      const cities = [...new Set(VENUES.map(v => v.city))]
+        .filter(c => !q || c.toLowerCase().includes(q))
+        .sort();
+      clubsContent.innerHTML = `<div class="venue-strip">${cities.map(c => cityTileHTML(c, VENUES.filter(v => v.city === c).length)).join("")}</div>`;
+      clubsContent.querySelectorAll(".city-tile").forEach(btn => {
+        btn.onclick = () => {
+          currentCity = btn.querySelector(".city-tile-name").textContent;
+          history.replaceState(null, "", `clubs.html?city=${encodeURIComponent(currentCity)}`);
+          renderClubsPage();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+    } else {
+      const venues = VENUES
+        .filter(v => v.city === currentCity)
+        .filter(v => !q || v.name.toLowerCase().includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      clubsContent.innerHTML = `
+        <button type="button" class="back-to-cities" id="backToCitiesPage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Todas las ciudades
+        </button>
+        <h2 style="font-family:var(--font-display);font-weight:500;font-size:19px;margin:0 0 16px;">${currentCity} <span style="color:var(--text-muted);font-weight:400;font-size:14px;">(${venues.length})</span></h2>
+        <div class="venue-strip">${venues.map(venueTileHTML).join("")}</div>
+      `;
+      document.querySelector("#backToCitiesPage").addEventListener("click", () => {
+        currentCity = null;
+        history.replaceState(null, "", "clubs.html");
+        renderClubsPage();
+      });
+      initTileFavorites("#clubsContent");
+    }
+  }
+
+  clubsSearchInput.addEventListener("input", renderClubsPage);
+  renderClubsPage();
+  initNavSearch();
+</script>
+</body>
+</html>

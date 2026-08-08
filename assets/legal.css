@@ -1,0 +1,97 @@
+.legal-content {
+  padding: 20px 0 60px;
+  max-width: 760px;
+}
+.legal-content h1 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 36px);
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+.legal-content h2 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  margin: 32px 0 10px;
+}
+.legal-content p, .legal-content li {
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.legal-content ul { padding-left: 18px; margin: 10px 0; }
+.legal-content a { color: var(--pink); }
+.legal-updated { color: var(--text-muted); font-size: 13px; margin: 0 0 22px; }
+.fill {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: rgba(251, 191, 36, 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.legal-fill-notice {
+  background: var(--bg-panel);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.legal-table th, .legal-table td {
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+.legal-table th {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.legal-table code {
+  color: var(--pink);
+  font-family: var(--font-mono);
+}
+.legal-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+}
+.legal-links a { color: var(--text-secondary); }
+.legal-links a:hover { color: var(--pink); }
+
+/* Cookie consent banner */
+.cookie-banner {
+  position: fixed;
+  left: 16px; right: 16px; bottom: 16px;
+  z-index: 100;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: 0 20px 50px -20px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cookie-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.cookie-banner p a { color: var(--pink); }
+.cookie-banner-actions { display: flex; gap: 10px; }
+.cookie-banner-actions .btn { flex: 1; padding: 10px 16px; font-size: 13px; }
