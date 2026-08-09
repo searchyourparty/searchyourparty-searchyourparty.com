@@ -131,7 +131,10 @@ async function getVenuesToScrape() {
     `${SUPABASE_URL}/rest/v1/venues?source_type=eq.fourvenues&select=id,fourvenues_slug`,
     { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } }
   );
-  if (!res.ok) throw new Error("No se pudo leer la lista de discotecas de Fourvenues");
+  if (!res.ok) {
+    const detalle = await res.text().catch(() => "");
+    throw new Error(`No se pudo leer la lista de discotecas de Fourvenues (HTTP ${res.status}): ${detalle}`);
+  }
   return res.json();
 }
 
