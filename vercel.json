@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/scrape-fourvenues",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}

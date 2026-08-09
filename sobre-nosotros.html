@@ -156,16 +156,21 @@
 </div>
 
 <script src="assets/menu.js"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="assets/data.js"></script>
 <script src="assets/auth.js"></script>
+<script src="assets/data-sync.js"></script>
 <script src="assets/app.js"></script>
-<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="assets/auth-modal.js"></script>
 <script src="assets/cookie-consent.js"></script>
 <script>
-  document.querySelector("#statVenues").textContent = VENUES.length;
-  document.querySelector("#statCities").textContent = new Set(VENUES.map(v => v.city)).size;
+  function pintarEstadisticas() {
+    document.querySelector("#statVenues").textContent = VENUES.length;
+    document.querySelector("#statCities").textContent = new Set(VENUES.map(v => v.city)).size;
+  }
+  pintarEstadisticas();
   initNavSearch();
+  window.addEventListener("syp:data-updated", pintarEstadisticas);
 </script>
 </body>
 </html>

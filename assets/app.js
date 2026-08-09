@@ -141,6 +141,15 @@ function renderVenueStrip(targetSelector, venues) {
   el.innerHTML = venues.map(venueTileHTML).join("");
 }
 
+// Rellena un <select> de ciudades de forma segura para llamarlo varias veces
+// (sustituye las opciones en vez de añadir más encima cada vez).
+function populateCitySelect(selector, allLabel) {
+  const el = document.querySelector(selector);
+  if (!el) return;
+  const cities = [...new Set(VENUES.map(v => v.city))].sort();
+  el.innerHTML = `<option value="all">${allLabel}</option>` + cities.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
 // ---- Búsqueda y filtros de la home ----
 function initHomeSearch() {
   const searchInput = document.querySelector("#searchInput");
@@ -251,6 +260,11 @@ function initHomeSearch() {
   if (incomingQuery && searchInput) searchInput.value = incomingQuery;
 
   applyFilters();
+
+  // Se expone para poder repintar los resultados cuando lleguen datos reales
+  // de Supabase (assets/data-sync.js), sin tener que volver a enganchar los
+  // listeners de los botones (eso solo pasa una vez, arriba).
+  window.__refreshHomeResults = applyFilters;
 
   if (incomingQuery) {
     document.querySelector("#buscador")?.scrollIntoView({ behavior: "smooth", block: "start" });

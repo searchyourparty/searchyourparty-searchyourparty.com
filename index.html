@@ -256,24 +256,34 @@
 <script src="assets/menu.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/auth.js"></script>
+<script src="assets/data-sync.js"></script>
 <script src="assets/app.js"></script>
 <script src="assets/cookie-consent.js"></script>
 <script src="assets/auth-modal.js"></script>
 <script>
-  const zones = [...new Set(VENUES.map(v => v.city))].sort();
-  document.querySelector("#zoneSelect").innerHTML += zones.map(z => `<option value="${z}">${z}</option>`).join("");
-  document.querySelector("#surpriseZone").innerHTML += zones.map(z => `<option value="${z}">${z}</option>`).join("");
+  function pintarContenidoDinamico() {
+    populateCitySelect("#zoneSelect", "Todas las ciudades");
+    populateCitySelect("#surpriseZone", "Cualquier ciudad");
 
-  const popular = [...VENUES].sort((a, b) => (b.rating * Math.log(b.reviews + 1)) - (a.rating * Math.log(a.reviews + 1)));
-  renderVenueStrip("#popularStrip", popular.slice(0, 6));
-  initTileFavorites("#popularStrip");
+    const popular = [...VENUES].sort((a, b) => (b.rating * Math.log(b.reviews + 1)) - (a.rating * Math.log(a.reviews + 1)));
+    renderVenueStrip("#popularStrip", popular.slice(0, 6));
+    initTileFavorites("#popularStrip");
 
-  document.querySelector("#clubsCtaCount").textContent =
-    `${VENUES.length} discotecas en ${zones.length} ciudades — explora nuestra base completa.`;
+    const numCiudades = new Set(VENUES.map(v => v.city)).size;
+    document.querySelector("#clubsCtaCount").textContent =
+      `${VENUES.length} discotecas en ${numCiudades} ciudades — explora nuestra base completa.`;
+  }
 
+  pintarContenidoDinamico();
   initDatePicker();
   initSurprise();
   initNavSearch();
+
+  // Cuando lleguen los datos reales de Supabase, repintamos sin recargar la página
+  window.addEventListener("syp:data-updated", () => {
+    pintarContenidoDinamico();
+    window.__refreshHomeResults?.();
+  });
 </script>
 </body>
 </html>
