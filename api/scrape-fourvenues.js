@@ -54,6 +54,20 @@ function parseFourvenuesDate(texto, hoy = new Date()) {
 // La estructura real (comprobada a mano) es:
 //   "Jue, 13 de agosto00:0006:00BREAK OUT B4F Más información"
 // es decir: día+fecha, hora inicio, hora fin, nombre del evento, "Más información"
+// Solo nos interesan los eventos de HOY hasta dentro de 2 semanas — más lejos
+// que eso, la fecha suele cambiar o el evento se cancela, así que mejor no
+// guardarlo hasta que esté más cerca y el scraper vuelva a pasar por él.
+const VENTANA_DIAS = 14;
+
+function dentroDeLaVentana(fechaStr) {
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+  const fecha = new Date(fechaStr + "T00:00:00");
+  const limite = new Date(hoy);
+  limite.setDate(limite.getDate() + VENTANA_DIAS);
+  return fecha >= hoy && fecha <= limite;
+}
+
 function parseFourvenuesEvents(html, venueId) {
   const eventos = [];
 
@@ -65,6 +79,7 @@ function parseFourvenuesEvents(html, venueId) {
     const [, fechaTexto, horaInicio, horaFin, nombre] = match;
     const fecha = parseFourvenuesDate(fechaTexto);
     if (!fecha) continue;
+    if (!dentroDeLaVentana(fecha)) continue; // fuera del rango de 2 semanas, lo ignoramos por ahora
 
     eventos.push({
       id: `${venueId}-${fecha}-${nombre.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`,
@@ -132,6 +147,19 @@ async function markScraped(venueId, status) {
   });
 }
 
+// Borra de Supabase los eventos que ya pasaron, para que la base de datos no
+// se llene de fiestas viejas con el paso de los días.
+async function limpiarEventosPasados() {
+  const hoyStr = new Date().toISOString().slice(0, 10);
+  await fetch(`${SUPABASE_URL}/rest/v1/events?date=lt.${hoyStr}`, {
+    method: "DELETE",
+    headers: {
+      apikey: SUPABASE_KEY,
+      Authorization: `Bearer ${SUPABASE_KEY}`,
+    },
+  });
+}
+
 export const config = {
   maxDuration: 10, // Límite real del plan Hobby. Si pasáis a Pro, podéis subir esto hasta 300.
 };
@@ -145,6 +173,8 @@ export default async function handler(req, res) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     return res.status(500).json({ error: "Faltan variables de entorno de Supabase" });
   }
+
+  await limpiarEventosPasados();
 
   const venues = await getVenuesToScrape();
   const resumen = [];

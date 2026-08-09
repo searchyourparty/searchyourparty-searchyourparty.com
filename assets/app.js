@@ -3,7 +3,7 @@
 const DOW_NAMES = { 0: "DOM", 1: "LUN", 2: "MAR", 3: "MIÉ", 4: "JUE", 5: "VIE", 6: "SÁB" };
 
 // Fecha de referencia de la demo (donde "hoy" cae dentro del rango de EVENTS)
-const DEMO_TODAY = new Date("2026-08-07");
+const TODAY = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
 
 // Estado del filtro de fecha: { mode: "all"|"today"|"weekend"|"week"|"date", date: "YYYY-MM-DD"|null }
 const dateFilterState = { mode: "all", date: null };
@@ -160,8 +160,10 @@ function initHomeSearch() {
   const resultsHead = document.querySelector("#resultsHead");
   const resultsGrid = document.querySelector("#featuredParties");
   const emptyState = document.querySelector("#emptyState");
-  const directoryGrid = document.querySelector("#directoryGrid");
-  const directoryHead = document.querySelector("#directoryHead");
+  const cityResults = document.querySelector("#cityResults");
+  const cityResultsHead = document.querySelector("#cityResultsHead");
+  const cityResultsSub = document.querySelector("#cityResultsSub");
+  const cityResultsGrid = document.querySelector("#cityResultsGrid");
 
   if (!resultsGrid) return;
 
@@ -184,12 +186,14 @@ function initHomeSearch() {
       const matchesGenre = genre === "all" || ev.genre === genre;
       const matchesZone = zone === "all" || venue.city === zone;
       const matchesAge = age === "all" || String(venue.minAge) === age;
+      const evDate = new Date(ev.date);
+      if (evDate < TODAY) return false; // nunca mostrar eventos que ya pasaron
+
       let matchesDate = true;
       if (dateFilterState.mode === "date" && dateFilterState.date) {
         matchesDate = ev.date === dateFilterState.date;
       } else if (dateFilterState.mode !== "all") {
-        const evDate = new Date(ev.date);
-        const diffDays = Math.round((evDate - DEMO_TODAY) / 86400000);
+        const diffDays = Math.round((evDate - TODAY) / 86400000);
         if (dateFilterState.mode === "today") matchesDate = diffDays === 0;
         if (dateFilterState.mode === "weekend") matchesDate = diffDays >= 0 && diffDays <= 2;
         if (dateFilterState.mode === "week") matchesDate = diffDays >= 0 && diffDays <= 7;
@@ -204,38 +208,32 @@ function initHomeSearch() {
         ? `${list.length} evento${list.length === 1 ? "" : "s"} encontrado${list.length === 1 ? "" : "s"}`
         : "Eventos especiales";
     }
-    if (emptyState) emptyState.style.display = list.length === 0 ? "block" : "none";
+    if (emptyState) {
+      emptyState.style.display = list.length === 0 ? "block" : "none";
+      emptyState.textContent = zone !== "all"
+        ? `Aún no hay eventos anunciados en ${zone}, pero puedes ver sus discotecas justo debajo.`
+        : "No hay eventos que coincidan con tu búsqueda. Prueba a cambiar los filtros.";
+    }
 
-    // El directorio: si no hay ciudad elegida, muestra tarjetas de ciudades (clicables);
-    // si ya hay una ciudad elegida en el buscador, muestra directamente sus discotecas.
-    if (directoryGrid) {
+    // Lo más importante: si el usuario ha elegido una ciudad, enseñarle
+    // directamente sus discotecas ahí mismo, haya o no eventos anunciados.
+    if (cityResults) {
       if (zone === "all") {
-        const cities = [...new Set(VENUES.map(v => v.city))]
-          .filter(city => !q || city.toLowerCase().includes(q) || VENUES.some(v => v.city === city && v.name.toLowerCase().includes(q)))
-          .sort();
-        directoryGrid.innerHTML = cities.map(city => cityTileHTML(city, VENUES.filter(v => v.city === city).length)).join("")
-          || `<p style="color:var(--text-muted);font-size:14px;">No hay ciudades que coincidan.</p>`;
-        if (directoryHead) directoryHead.textContent = "Todas las discotecas";
+        cityResults.style.display = "none";
       } else {
         const cityVenues = VENUES
           .filter(v => v.city === zone)
-          .filter(v => !q || v.name.toLowerCase().includes(q))
           .sort((a, b) => a.name.localeCompare(b.name));
-        directoryGrid.innerHTML = `
-          <button type="button" class="back-to-cities" id="backToCities">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Todas las ciudades
-          </button>
-          <div class="venue-strip">${cityVenues.map(venueTileHTML).join("")}</div>
-        `;
-        if (directoryHead) directoryHead.textContent = `Discotecas en ${zone}`;
-        document.querySelector("#backToCities")?.addEventListener("click", () => {
-          zoneSelect.value = "all";
-          applyFilters();
-          document.querySelector("#directorio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+        cityResults.style.display = "block";
+        if (cityResultsHead) cityResultsHead.textContent = `Discotecas en ${zone}`;
+        if (cityResultsSub) {
+          cityResultsSub.textContent = cityVenues.length > 0
+            ? `${cityVenues.length} discoteca${cityVenues.length === 1 ? "" : "s"} en ${zone}.`
+            : `Todavía no tenemos discotecas de ${zone} en la base.`;
+        }
+        cityResultsGrid.innerHTML = cityVenues.map(venueTileHTML).join("");
+        initTileFavorites("#cityResultsGrid");
       }
-      syncTileFavorites("#directoryGrid");
     }
   }
 
@@ -311,8 +309,8 @@ function initDatePicker() {
   if (!trigger || !popover || !calendarEl) return;
 
   const monthNames = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-  let viewYear = DEMO_TODAY.getFullYear();
-  let viewMonth = DEMO_TODAY.getMonth();
+  let viewYear = TODAY.getFullYear();
+  let viewMonth = TODAY.getMonth();
 
   const eventDates = new Set(EVENTS.map(e => e.date));
 
@@ -400,23 +398,44 @@ function initSurprise() {
 
   btn.addEventListener("click", () => {
     const zone = zoneSelect?.value || "all";
-    let pool = EVENTS.filter(ev => {
+    const pool = EVENTS.filter(ev => {
       const venue = getVenue(ev.venueId);
       return zone === "all" || venue.city === zone;
     });
-    if (pool.length === 0) pool = EVENTS;
 
-    const pick = pool[Math.floor(Math.random() * pool.length)];
-    const venue = getVenue(pick.venueId);
+    if (pool.length > 0) {
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const venue = getVenue(pick.venueId);
+      resultEl.innerHTML = `
+        <a class="surprise-pick" href="discoteca.html?id=${venue.id}#agenda">
+          <img src="${pick.img}" alt="${pick.name}">
+          <div class="surprise-pick-info">
+            <span class="event-tag">${pick.genre}</span>
+            <h3>${pick.name}</h3>
+            <p>${venue.name} · ${venue.zone}</p>
+            <span class="surprise-pick-time">${pick.start} – ${pick.end} · Desde ${pick.price}€</span>
+          </div>
+        </a>
+      `;
+      return;
+    }
 
+    // No hay eventos anunciados en esa ciudad — en vez de saltarnos el filtro
+    // en silencio, proponemos una discoteca real de esa misma ciudad.
+    const venuesInZone = zone === "all" ? VENUES : VENUES.filter(v => v.city === zone);
+    if (venuesInZone.length === 0) {
+      resultEl.innerHTML = `<p class="surprise-placeholder">No encontramos discotecas en esa ciudad todavía.</p>`;
+      return;
+    }
+    const venue = venuesInZone[Math.floor(Math.random() * venuesInZone.length)];
     resultEl.innerHTML = `
-      <a class="surprise-pick" href="discoteca.html?id=${venue.id}#agenda">
-        <img src="${pick.img}" alt="${pick.name}">
+      <a class="surprise-pick" href="discoteca.html?id=${venue.id}">
+        <img src="${venue.hero}" alt="${venue.name}">
         <div class="surprise-pick-info">
-          <span class="event-tag">${pick.genre}</span>
-          <h3>${pick.name}</h3>
-          <p>${venue.name} · ${venue.zone}</p>
-          <span class="surprise-pick-time">${pick.start} – ${pick.end} · Desde ${pick.price}€</span>
+          <span class="event-tag">Sin eventos anunciados</span>
+          <h3>${venue.name}</h3>
+          <p>${venue.city} · ${venue.zone}</p>
+          <span class="surprise-pick-time">Aún no hay fiestas confirmadas aquí, pero échale un vistazo</span>
         </div>
       </a>
     `;
