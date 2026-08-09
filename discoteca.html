@@ -109,7 +109,10 @@
       if (getVenue(id)) location.reload();
     }, { once: true });
   } else {
-    const events = getEventsForVenue(id).sort((a, b) => new Date(a.date) - new Date(b.date));
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    const events = getEventsForVenue(id)
+      .filter(e => new Date(e.date) >= hoy)
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
     const stars = "★".repeat(Math.round(venue.rating)) + "☆".repeat(5 - Math.round(venue.rating));
 
     content.innerHTML = `

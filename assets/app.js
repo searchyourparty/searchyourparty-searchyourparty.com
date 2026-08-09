@@ -398,9 +398,10 @@ function initSurprise() {
 
   btn.addEventListener("click", () => {
     const zone = zoneSelect?.value || "all";
+    const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     const pool = EVENTS.filter(ev => {
       const venue = getVenue(ev.venueId);
-      return zone === "all" || venue.city === zone;
+      return (zone === "all" || venue.city === zone) && new Date(ev.date) >= hoy;
     });
 
     if (pool.length > 0) {
