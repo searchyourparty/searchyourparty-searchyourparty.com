@@ -74,8 +74,12 @@ function parseApolo(html) {
     if (!dia || !mes) continue;
 
     let anio = anioActual;
-    const candidata = new Date(`${anio}-${mes}-${dia.padStart(2, "0")}`);
-    if (candidata < hoy) anio += 1;
+    let candidata = new Date(`${anio}-${mes}-${dia.padStart(2, "0")}`);
+    // Solo saltar al año siguiente si está claramente muy en el pasado (más de 45
+    // días) — evita confundir "hace un par de días" con "el año que viene" por
+    // pequeños desfases entre la fecha del evento y el momento en que se lee la web.
+    const diffDiasApolo = (hoy - candidata) / 86400000;
+    if (diffDiasApolo > 45) { anio += 1; }
     const fecha = `${anio}-${mes}-${dia.padStart(2, "0")}`;
     if (!dentroDeLaVentana(fecha)) continue;
 
@@ -105,11 +109,103 @@ function parseApolo(html) {
 }
 
 // ------------------------------------------------------------------
+// OTTO ZUTZ — ottozutz.com/event
+//
+// Web hecha con Wix. Cada evento tiene su fecha y hora incrustadas
+// directamente en la URL, así que no dependemos de leer el texto visible:
+//   https://www.ottozutz.com/events/la-casita-club-2026-08-08-23-59
+// ------------------------------------------------------------------
+function parseOttoZutz(html) {
+  const eventos = [];
+  const regex = /\[([^\]]+)\]\(https:\/\/www\.ottozutz\.com\/events\/[^)]*-(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})\)/g;
+  const vistos = new Set();
+
+  let m;
+  while ((m = regex.exec(html)) !== null) {
+    const [, nombre, anio, mes, dia, hora, minuto] = m;
+    if (/compra tus entradas|book|entradas/i.test(nombre)) continue;
+    const fecha = `${anio}-${mes}-${dia}`;
+    if (!dentroDeLaVentana(fecha)) continue;
+    const clave = `${fecha}-${nombre}`;
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+
+    eventos.push({
+      id: `otto-zutz-${fecha}-${nombre.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`,
+      venue_id: "otto-zutz",
+      name: nombre.trim(),
+      date: fecha,
+      start_time: `${hora}:${minuto}`,
+      end_time: "",
+      genre: "Comercial",
+      price: 0,
+      img: "",
+      source: "own_website",
+    });
+  }
+  return eventos;
+}
+
+// ------------------------------------------------------------------
+// CITY HALL — cityhallbarcelona.com/event-list
+//
+// También Wix. El nombre del evento va seguido de una fecha en texto
+// tipo "lun, 10 ago" (sin año, hay que calcularlo).
+// ------------------------------------------------------------------
+const MESES_CITYHALL = {
+  ene: "01", feb: "02", mar: "03", abr: "04", may: "05", jun: "06",
+  jul: "07", ago: "08", sep: "09", oct: "10", nov: "11", dic: "12",
+};
+
+function parseCityHall(html) {
+  const eventos = [];
+  const hoy = new Date();
+  const anioActual = hoy.getFullYear();
+  const regex = /\[([^\]]+)\]\([^)]+\)\s*\n+\s*(?:lun|mar|mié|jue|vie|sáb|dom)[a-záéíóú]*\.?,\s*(\d{1,2})\s+([a-zé]{3,4})/gi;
+  const vistos = new Set();
+
+  let m;
+  while ((m = regex.exec(html)) !== null) {
+    const [, nombre, dia, mesAbrev] = m;
+    if (/compra tus entradas/i.test(nombre)) continue;
+    const mes = MESES_CITYHALL[mesAbrev.toLowerCase().replace(".", "")];
+    if (!mes) continue;
+
+    let anio = anioActual;
+    let candidata = new Date(`${anio}-${mes}-${dia.padStart(2, "0")}`);
+    const diffDias = (hoy - candidata) / 86400000;
+    if (diffDias > 45) { anio += 1; candidata = new Date(`${anio}-${mes}-${dia.padStart(2, "0")}`); }
+    const fecha = `${anio}-${mes}-${dia.padStart(2, "0")}`;
+    if (!dentroDeLaVentana(fecha)) continue;
+
+    const clave = `${fecha}-${nombre}`;
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+
+    eventos.push({
+      id: `city-hall-${fecha}-${nombre.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`,
+      venue_id: "city-hall",
+      name: nombre.trim(),
+      date: fecha,
+      start_time: "",
+      end_time: "",
+      genre: "Comercial",
+      price: 0,
+      img: "",
+      source: "own_website",
+    });
+  }
+  return eventos;
+}
+
+// ------------------------------------------------------------------
 // Registro de webs propias que sabemos leer. Para añadir una discoteca
 // nueva, añade aquí su entrada con su propio parser.
 // ------------------------------------------------------------------
 const SITIOS = [
   { venueId: "apolo", url: "https://www.sala-apolo.com/es/agenda", parser: parseApolo },
+  { venueId: "otto-zutz", url: "https://www.ottozutz.com/event", parser: parseOttoZutz },
+  { venueId: "city-hall", url: "https://www.cityhallbarcelona.com/event-list", parser: parseCityHall },
 ];
 
 async function fetchPagina(url) {
