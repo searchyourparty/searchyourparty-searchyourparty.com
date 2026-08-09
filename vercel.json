@@ -3,6 +3,10 @@
     {
       "path": "/api/scrape-fourvenues",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/scrape-own-sites",
+      "schedule": "0 7 * * *"
     }
   ]
 }

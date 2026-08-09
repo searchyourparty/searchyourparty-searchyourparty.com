@@ -990,21 +990,12 @@ const VENUES = [
 const EVENTS = [
   { id: "e1", venueId: "apolo", name: "Nitsa Club", genre: "Techno", date: "2026-08-07", dow: "VIE", day: 7, month: "AGO", start: "22:00", end: "06:00", price: 18, img: "assets/photos/crowd-hands-lights.jpg" },
   { id: "e2", venueId: "apolo", name: "Sunday Lovers", genre: "Comercial", date: "2026-08-09", dow: "DOM", day: 9, month: "AGO", start: "18:00", end: "00:30", price: 12, img: "assets/photos/crowd-blue-lasers.jpg" },
-  { id: "e3", venueId: "razzmatazz", name: "Friday Razz", genre: "Comercial", date: "2026-08-07", dow: "VIE", day: 7, month: "AGO", start: "23:00", end: "06:00", price: 18, img: "assets/photos/crowd-confetti-blue.jpg" },
-  { id: "e4", venueId: "razzmatazz", name: "Indie Nite", genre: "Indie", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:30", end: "06:00", price: 20, img: "assets/photos/dj-deck-red.jpg" },
   { id: "e5", venueId: "sutton", name: "Sutton Friday", genre: "Reggaetón", date: "2026-08-07", dow: "VIE", day: 7, month: "AGO", start: "00:00", end: "06:00", price: 20, img: "assets/photos/spotlight-warm.jpg" },
-  { id: "e6", venueId: "opium", name: "Brunch Electronik", genre: "House", date: "2026-08-09", dow: "DOM", day: 9, month: "AGO", start: "17:00", end: "23:00", price: 22, img: "assets/photos/dj-deck-purple.jpg" },
-  { id: "e7", venueId: "opium", name: "Opium Saturdays", genre: "Comercial", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:30", end: "06:00", price: 25, img: "assets/photos/neon-hand-pink-blue.jpg" },
   { id: "e8", venueId: "otto-zutz", name: "Casita Room", genre: "Reggaetón", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:00", end: "06:00", price: 20, img: "assets/photos/confetti-festival.jpg" },
-  { id: "e9", venueId: "ku", name: "KU Sundays", genre: "House", date: "2026-08-09", dow: "DOM", day: 9, month: "AGO", start: "18:00", end: "01:00", price: 20, img: "assets/photos/crowd-smoky-hands.jpg" },
   { id: "e10", venueId: "bling-bling", name: "Bling Bling Saturdays", genre: "Comercial", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:00", end: "05:00", price: 20, img: "assets/photos/stage-lights-crowd.jpg" },
   { id: "e11", venueId: "twenties", name: "Twenties Fridays", genre: "Comercial", date: "2026-08-07", dow: "VIE", day: 7, month: "AGO", start: "23:00", end: "05:00", price: 15, img: "assets/photos/crowd-hands-lights.jpg" },
   { id: "e12", venueId: "cdlc", name: "CDLC Nights", genre: "House", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:00", end: "03:00", price: 20, img: "assets/photos/crowd-blue-lasers.jpg" },
-  { id: "e13", venueId: "shoko", name: "Shōko Beach Party", genre: "Comercial", date: "2026-08-09", dow: "DOM", day: 9, month: "AGO", start: "18:00", end: "02:00", price: 15, img: "assets/photos/crowd-confetti-blue.jpg" },
-  { id: "e14", venueId: "jamboree", name: "Jazz & Funk Live", genre: "Indie", date: "2026-08-07", dow: "VIE", day: 7, month: "AGO", start: "20:00", end: "03:00", price: 12, img: "assets/photos/dj-deck-red.jpg" },
-  { id: "e15", venueId: "moog", name: "Moog Techno Session", genre: "Techno", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "00:00", end: "06:00", price: 10, img: "assets/photos/spotlight-warm.jpg" },
   { id: "e16", venueId: "city-hall", name: "City Hall Saturdays", genre: "House", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "23:00", end: "05:00", price: 15, img: "assets/photos/dj-deck-purple.jpg" },
-  { id: "e17", venueId: "la-terrrazza", name: "La Terrrazza Open Air", genre: "House", date: "2026-08-08", dow: "SÁB", day: 8, month: "AGO", start: "00:00", end: "06:00", price: 20, img: "assets/photos/neon-hand-pink-blue.jpg" }
 ];
 
 function getVenue(id) {
